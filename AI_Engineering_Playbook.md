@@ -4,7 +4,7 @@ By Louis-Francois Bouchard ([LinkedIn](https://www.linkedin.com/in/whats-ai/), [
 
 Goal: Pick the right technique, architecture, model, and pipeline for your AI project, using actionable decision frameworks and proven patterns.
 
-**New from the same team:** [*AI Engineering For Production*](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=playbook-top&utm_campaign=book), our book that goes deeper on every layer of this playbook: prompting, RAG, memory, evaluation, agents, and production. It comes out before the end of 2026; [join the waitlist](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=playbook-top&utm_campaign=book) to hear the date first.
+**New from the same team:** [*AI Engineering For Production*](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=playbook-top&utm_campaign=book), our book that goes deeper on every layer of this playbook: prompting, RAG, memory, evaluation, agents, and production. It's coming soon, in early 2027; [join the waitlist](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=playbook-top&utm_campaign=book) to get the news first.
 
 ## **1\. Which AI Technique Should I Start With?**
 
@@ -60,29 +60,31 @@ Goal: Pick the right technique, architecture, model, and pipeline for your AI pr
 
 Model names change faster than good routing rules. Benchmark the exact task, then change the **effort level** and **workflow shape** before assuming one model should do every job.
 
-### **Towards AI Team Routing Snapshot, August 2026**
+### **Towards AI Team Routing Snapshot, November 2026**
 
 These are quality-first team defaults, not universal benchmark conclusions.
 
 | Job | Current Default | Effort / Workflow |
 | :---- | :---- | :---- |
-| Clear, scoped code or execution | **Codex with GPT-5.6 Sol** | Medium effort; one bounded worker |
-| Scoped implementation with meaningful technical judgment | **Codex with GPT-5.6 Sol** | High effort; plan before editing |
-| Long-horizon orchestration across many dependent steps | **Claude Code with Fable 5** | Maximum effort; lead owns the plan and final review |
-| High-judgment work already running in Codex | **Codex with GPT-5.6 Sol** | `xhigh`; keep the task in one surface when switching adds no value |
-| Several independent workstreams | **Fable 5 lead + scoped Codex workers** | Lead at maximum; workers usually GPT-5.6 Sol medium; use Opus 5 medium for a judgment-heavy worker; explicit artifact contracts |
-| Louis-style long-form writing | **Claude Opus 5 at max effort** | Preferred starting point based on [ToneBench](https://towardsai.com/benchmark/); still run an evidence-first review and human edit |
-| Actual document deliverables | **Claude Cowork**, using **Fable 5** when available | Use when the output is the PowerPoint, Word, or Excel file, not text to paste later |
+| Clear, scoped code or execution | **Codex with GPT-6.2 Astra** | High effort; one bounded worker |
+| Scoped implementation with meaningful technical judgment | **Codex with GPT-6.2 Astra** | High effort; plan before editing |
+| Long-horizon orchestration across many dependent steps | **Claude Code with Fable 5.2** | Medium effort; the lead owns the plan and final review, and hands most of the execution to Codex |
+| High-judgment work already running in Codex | **Codex with GPT-6.2 Astra** | `xhigh`; keep the task in one surface when switching adds no value |
+| Several independent workstreams | **Fable 5.2 lead + scoped Codex workers and Claude subagents** | Lead at medium; Codex workers usually GPT-6.2 Astra high; Opus 5.5 or Sonnet 5.5 subagents at the effort the job needs; a reviewer that has not seen the thread; explicit artifact contracts |
+| Louis-style long-form writing | **Claude Opus 5.5 at xhigh effort** | Preferred starting point based on [ToneBench](https://towardsai.com/benchmark/); still run an evidence-first review and human edit |
+| Actual document deliverables | **Claude Cowork**, using **Fable 5.2** when available | Use when the output is the PowerPoint, Word, or Excel file, not text to paste later |
 | Thumbnails, illustrations, and generated raster images | **Codex (or ChatGPT)** | Explicitly tell it to use its image-generation tool; inspect and regenerate failures |
-| Style-sensitive PowerPoints or carousels | **Claude Cowork with Fable 5** | Use for composition, layout, visual system, and final styling |
-| Style-sensitive web design | **Fable 5 in Claude** | Use it to establish the page composition and visual system; hand scoped code changes to Codex when useful |
-| Hybrid PowerPoint or carousel | **Codex (or ChatGPT) + Claude Cowork with Fable 5** | When custom raster assets help, generate them first and bring them into the final Cowork composition with Fable 5 |
+| Style-sensitive PowerPoints or carousels | **Claude Cowork with Fable 5.2** | Use for composition, layout, visual system, and final styling |
+| Style-sensitive web design | **Fable 5.2 in Claude** | Use it to establish the page composition and visual system; hand scoped code changes to Codex when useful |
+| Hybrid PowerPoint or carousel | **Codex (or ChatGPT) + Claude Cowork with Fable 5.2** | When custom raster assets help, generate them first and bring them into the final Cowork composition with Fable 5.2 |
+| Scheduled or browser-heavy automations | **Codex automations** | Each scheduled prompt only points to a skill file; write and fix the skill from your main coding agent |
+| Google stack, or high-frequency agent loops where cost per task matters | **Gemini 4 Neon**, in **Google Antigravity** for coding | Released November 18, 2026 and not in our daily routing yet; the launch numbers are Google-reported, so run it on your own tasks first |
 | Privacy requires local execution | Self-hosted open-weight model | Evaluate quality, latency, and hardware fit on the real task |
 | Cost or real-time latency dominates | A smaller model that passes your evals | Add caching, batching, and streaming; do not trade away required quality blindly |
 
-The team usually stays on frontier models and changes effort rather than dropping to a smaller tier. The preference for Claude as lead and Codex as scoped worker comes from team experience, not proof that one harness universally solves harder tasks.
+The team usually stays on frontier models and changes effort rather than dropping to a smaller tier. The preference for Claude as lead and Codex as scoped worker comes from team experience, not proof that one harness universally solves harder tasks. Sending most of the execution to Codex also keeps the lead's usage limits free for planning and review.
 
-ToneBench's July 29, 2026 snapshot placed Opus 5 max first overall at 90.94 across six Towards AI video briefs and five runs per brief. The benchmark is directional, the top confidence intervals overlap, and it measures a specific long-form writing style rather than code, images, decks, websites, or carousels. Use [Artificial Analysis](https://artificialanalysis.ai/) for broader price, speed, and quality comparisons, then validate on your own task.
+ToneBench's November 10, 2026 board placed Opus 5.5 at xhigh effort first of 151 model configurations, across ten Towards AI video briefs and five runs per brief. The benchmark is directional, the top confidence intervals overlap, and it measures a specific long-form writing style rather than code, images, decks, websites, or carousels. Use [Artificial Analysis](https://artificialanalysis.ai/) for broader price, speed, and quality comparisons, then validate on your own task.
 
 ### **Which Embedding Model Should I Use?**
 
@@ -114,8 +116,8 @@ ToneBench's July 29, 2026 snapshot placed Opus 5 max first overall at 90.94 acro
 | Using reasoning models | **Simpler is better**: direct, high-level instructions. Remove step-by-step guidance. |
 | Source-grounded writing or research | Define evidence requirements first; separate raw sources from summaries and generated text; preserve source URLs/paths and dates |
 | Generating a thumbnail or raster visual | Explicitly tell Codex (or ChatGPT) to use its image-generation tool; specify purpose, aspect ratio, composition, text limits, and subject placement; inspect the result |
-| Style-sensitive deck or carousel | Give Claude Cowork with Fable 5 the content, references, and any generated image assets; ask it to compose the final artifact and visually review every page/slide |
-| Style-sensitive webpage | Give Fable 5 the content and visual references; use Codex for scoped implementation or testing when helpful |
+| Style-sensitive deck or carousel | Give Claude Cowork with Fable 5.2 the content, references, and any generated image assets; ask it to compose the final artifact and visually review every page/slide |
+| Style-sensitive webpage | Give Fable 5.2 the content and visual references; use Codex for scoped implementation or testing when helpful |
 | Output consumed by code (not displayed to users) | **Structured outputs**: constrained decoding (strict: true, JSON Schema, Pydantic/Zod) |
 
 ### **What Security Layers Are Non-Negotiable?**
@@ -335,7 +337,7 @@ That's the subject of our new book, ***AI Engineering For Production**: Making L
 
 You can vibe code an app in a weekend. Keeping it working is the skill this book teaches.
 
-It comes out before the end of 2026. **[Join the waitlist →](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=playbook-end&utm_campaign=book)** to get the release date first and an invite to the live launch.
+It's coming soon, in early 2027. **[Join the waitlist →](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=playbook-end&utm_campaign=book)** to get the news first and an invite to the live launch.
 
 ---
 
