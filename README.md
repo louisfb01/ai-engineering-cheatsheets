@@ -4,9 +4,9 @@ By [Louis-Francois Bouchard](https://www.linkedin.com/in/whats-ai/) ([X](https:/
 
 Goal: give you decision-ready references for the most common AI engineering problems. Open a cheatsheet, find your situation in the table, and follow the recommendation.
 
-Model and tool preferences are snapshots: August 2026 for the playbook and agent guide, October 2026 for the Anti-Slop guide. Treat them as tested starting points, then validate them on your own workload.
+Model and tool preferences are snapshots: November 2026 for the playbook and agent guide, October 2026 for the Anti-Slop guide's data (its model pick was rechecked in November 2026). Treat them as tested starting points, then validate them on your own workload.
 
-**New book:** [*AI Engineering For Production*](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=readme-top&utm_campaign=book) takes these cheatsheets further, from prompting, RAG, and evaluation to reliable agents and the harnesses around them. It comes out before the end of 2026. **[Join the waitlist →](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=readme-top&utm_campaign=book)**
+**New book:** [*AI Engineering For Production*](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=readme-top&utm_campaign=book) takes these cheatsheets further, from prompting, RAG, and evaluation to reliable agents and the harnesses around them. It's coming soon, in early 2027. **[Join the waitlist →](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=readme-top&utm_campaign=book)**
 
 ## Cheatsheets
 

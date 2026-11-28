@@ -9,7 +9,7 @@ Goal: decide **Workflow vs Single Agent vs Multi-Agent** from real constraints, 
 *Pro Tip: Check the full workflow vs. agents Webinar for free here: [https://www.youtube.com/watch?v=iOpLKJYOvXs](https://www.youtube.com/watch?v=iOpLKJYOvXs)*   
 *(and subscribe to the channel to learn more\! 😉)*
 
-**New from the same team:** [*AI Engineering For Production*](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=agents-top&utm_campaign=book), our book on making LLMs and agents reliable, from tool design and permissions to evaluation and the harnesses around them. It comes out before the end of 2026; [join the waitlist](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=agents-top&utm_campaign=book) to hear the date first.
+**New from the same team:** [*AI Engineering For Production*](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=agents-top&utm_campaign=book), our book on making LLMs and agents reliable, from tool design and permissions to evaluation and the harnesses around them. It's coming soon, in early 2027; [join the waitlist](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=agents-top&utm_campaign=book) to get the news first.
 
 ## **1 The Architecture Spectrum (Stay as Simple as Possible)**
 
@@ -38,7 +38,7 @@ Each step right increases cost (\~4× to \~15× more tokens), latency, and debug
 
 **Example:** A support ticket pipeline where every request goes through classify → route → draft → policy check → send, in the same order every time.
 
-**Visual-production example:** For a style-sensitive PowerPoint or carousel, generate custom raster assets in Codex (or ChatGPT) by explicitly invoking image generation → inspect and regenerate failures → compose and visually review the final artifact in Claude Cowork with Fable 5. The phases are fixed, so this is a workflow even if several AI tools are involved. For a style-sensitive website, use Fable 5 for the visual composition and Codex for scoped code changes or tests when useful.
+**Visual-production example:** For a style-sensitive PowerPoint or carousel, generate custom raster assets in Codex (or ChatGPT) by explicitly invoking image generation → inspect and regenerate failures → compose and visually review the final artifact in Claude Cowork with Fable 5.2. The phases are fixed, so this is a workflow even if several AI tools are involved. For a style-sensitive website, use Fable 5.2 for the visual composition and Codex for scoped code changes or tests when useful.
 
 ## **3\) Choose a Single Agent \+ Tools When...**
 
@@ -80,6 +80,7 @@ When Multi-Agent Does NOT Fit
 * Validation loops: generate \-\> validate \-\> fix with actionable feedback; hard checks first, then an evidence-first LLM review when needed.
 * Observability is mandatory: trace prompts, tools, token costs, outputs; auto-evals.  
 * Human-in-the-loop (HITL) is a design choice: put the gate at the uncertain decision with the most downstream impact and before irreversible actions.
+* Turn corrections into checks: when you correct an agent for the same kind of mistake twice, add a lint rule, type, test, or validator whose error message explains the fix, and clean up the existing occurrences. Agents copy what they find in the codebase, so a workaround spreads. Keep prose rules for what needs judgment. (From Lauren Tan's talk [All Code Is Slop (Except Mine)](https://youtu.be/O_zcc6Xl12g).)
 
 **Go deeper on agent reliability:** our upcoming book, [*AI Engineering For Production*](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=agents-inline&utm_campaign=book), covers the harness around an agent: tools, state, permissions, checkpoints, human approval where a mistake costs the most, and the retries and fallbacks that recover when a step fails.
 
@@ -92,7 +93,7 @@ When Multi-Agent Does NOT Fit
 5. Pick the minimum architecture: workflow first, then single agent, multi-agent only for true constraints.
 6. Design tools: group by domain; enforce deterministic rules in code; return structured outputs \+ actionable errors.
 7. Choose orchestration: a simple loop if the task is stateless; a graph or framework only if you need persisted state, branching recovery, pause/resume, or human review.
-8. Route models by task and modality using the [AI Engineering Playbook](AI_Engineering_Playbook.md): medium for clear execution, high when judgment remains, and maximum / `xhigh` for difficult planning.
+8. Route models by task and modality using the [AI Engineering Playbook](AI_Engineering_Playbook.md): medium for the lead that orchestrates, high for execution workers, and `xhigh` for the hardest judgment calls.
 9. Plan verification: divide substantial work into reviewable phases and name the checks for each.
 10. Document decisions: record what you chose and why so a new session or teammate can resume safely.
 
@@ -200,12 +201,13 @@ After every meaningful run, add a dated `FEEDBACK.md` entry with **Task**, **Wor
 
 | Decision | Best practice |
 | :---- | :---- |
-| Before scheduling | Run the workflow manually several times and watch its first scheduled runs. |
+| Before scheduling | Run the workflow manually several times and watch its first scheduled runs. Fix a loop that still produces poor output before you automate it; automation only multiplies it. |
 | Timing | Use low-demand hours, stagger starts, and distribute load so scheduled and interactive work do not exhaust the same limits. |
 | Cost and quality | Track time, tokens, spend, and output quality per skill/run. |
 | Default autonomy | Draft and monitor. Allow unattended writes only when bounded, reversible, version-controlled, and reviewable. |
 | Permissions | Run under a dedicated account with access to exactly what the task needs. |
 | Cleanup | Deduplicate and update indexes, but flag contradictions for human review instead of auto-resolving them. |
+| Prompt | Keep the scheduled prompt to a pointer: which skill to follow and where the run keeps its state. The procedure and its lessons live in the skill, so one fix reaches every run. |
 | Feedback | Run the same evidence and promotion loop used for interactive skills. |
 
 Cloud tasks can continue without a laptop. Local-vault and session-based tasks need an available host and application. Design the infrastructure around that distinction rather than assuming every scheduler is fully remote.
@@ -232,7 +234,7 @@ That's the subject of our new book, ***AI Engineering For Production**: Making L
 
 You can vibe code an app in a weekend. Keeping it working is the skill this book teaches.
 
-It comes out before the end of 2026. **[Join the waitlist →](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=agents-end&utm_campaign=book)** to get the release date first and an invite to the live launch.
+It's coming soon, in early 2027. **[Join the waitlist →](https://www.louisbouchard.ai/book/?utm_source=github-lf&utm_medium=agents-end&utm_campaign=book)** to get the news first and an invite to the live launch.
 
 ---
 
